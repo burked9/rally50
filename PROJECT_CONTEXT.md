@@ -83,6 +83,9 @@ rally50/
 ├── .github/workflows/
 │   └── deploy.yml                  # Dual-site CI/CD (full archive + public splash mirror)
 ├── .gitignore                      # Ignores output/, output_public/, venv/, raw_brochures/, handover.html
+├── README.md                       # Repo front page: docs map, quick commands & structural health roadmap
+├── docs/
+│   └── LDRreport_public.html       # Photo Archive & Watermarking Report (rename_and_watermark.py, D1–D18, runbook)
 ├── pelicanconf.py                  # Core Pelican config (MENUITEMS, STATIC_PATHS, theme, paths)
 ├── publishconf.py                  # Production config for the full archive site
 ├── publishconf_public.py           # Legacy/standalone Pelican config for public splash builds
@@ -272,6 +275,8 @@ Future agents should read these carefully before modifying templates, scripts, o
 ## 6. Playbooks for Integrating Big Datasets & Dumps
 
 ### Playbook A: Adding a Bulk Rally Photo Dump (Google Drive → Website)
+> **Full Photo Prep & Watermarking Runbook:** See [docs/LDRreport_public.html](docs/LDRreport_public.html) (`§9 Runbook`) for culling, `rename_and_watermark.py` (`--max-edge 2000 --quality 85`, automatic EXIF rotation straightening & GPS stripping), and OneDrive handling.
+
 1. Upload the curated/watermarked photos to a public Google Drive folder (*"Anyone with the link — Viewer"*).
 2. Run this Google Apps Script (`script.google.com`) against the Drive Folder ID to generate `rally_{YEAR}.json`:
    ```javascript
@@ -326,6 +331,8 @@ sips -s format jpeg -Z 500  /path/to/source.heic --out content/images/<section>/
 ### Immediate / Ready to Execute
 - [ ] **Connect `loughdergrallyarchive.com` to `burked9/rally50`:**
   - *Note:* Local uncommitted edits already exist in `publishconf.py` (`SITEURL = 'https://loughdergrallyarchive.com'`) and `.github/workflows/deploy.yml` (`cname: loughdergrallyarchive.com` + updated `sed` URL). Once GoDaddy DNS (`CNAME www → burked9.github.io` + 4 GitHub `A` records for `@`) is configured, commit/push those two files and enable **Enforce HTTPS** in `burked9/rally50` → Settings → Pages.
+- [ ] **Replace 11 Live Rally 40 Photos Carrying GPS Data:** Clean copies are prepared locally (see [docs/LDRreport_public.html](docs/LDRreport_public.html) §7 & §9.5); upload them in-place via Google Drive *"Manage versions"* so Drive file IDs remain unchanged, then delete the older versions.
+- [ ] **Update `photo_tracker_template.csv` & Reconcile 810 Unpublished Rally 40 Originals:** Move unused Rally 40 originals to `rally50_culled/rally40/` for external hard drive archive (see [docs/LDRreport_public.html](docs/LDRreport_public.html) §9.5 & §10).
 
 ### Content & Archival Backlog
 - [ ] **Silverware vs. Rallies 1–10 Cross-Reference:** Cross-check trophy histories in `generate_winners_page.py` against `content/archive/magazines/lough-derg-rallies.md` and early brochures (Rallies 1–10) to capture any missing origins, donors, or early winners.

@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lough Derg Rally 50: Photo Archive Report</title>
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --fg: #1d2327;
+    --muted: #5b666d;
+    --card: #ffffff;
+    --border: #dcdad2;
+    --accent: #0b5c7a;
+    --accent-soft: #e3f0f5;
+    --ok: #1f7a45;
+    --ok-soft: #e1f3e8;
+    --warn: #8a5200;
+    --warn-soft: #fdf0d9;
+    --stop: #a33232;
+    --stop-soft: #f9e1e1;
+    --code-bg: #eceee9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181b;
+      --fg: #e6e9ea;
+      --muted: #9aa5ab;
+      --card: #1d2328;
+      --border: #33393f;
+      --accent: #6cc4e3;
+      --accent-soft: #17303a;
+      --ok: #6fd49a;
+      --ok-soft: #173326;
+      --warn: #f0b35a;
+      --warn-soft: #38290f;
+      --stop: #f08a8a;
+      --stop-soft: #3a1c1c;
+      --code-bg: #252c31;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .page { max-width: 940px; margin: 0 auto; padding: 2rem 16px 4rem; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 1.2rem; margin-bottom: 1.5rem; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; color: var(--accent); font-weight: 700; margin: 0 0 .3rem; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 .4rem; }
+  .lede { font-size: 1.1rem; margin: 0 0 .6rem; }
+  .meta { color: var(--muted); font-size: .88rem; margin: 0; }
+  h2 { font-size: 1.45rem; margin: 2.6rem 0 .8rem; padding-bottom: .3rem; border-bottom: 1px solid var(--border); scroll-margin-top: 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.4rem 0 .4rem; }
+  p { margin: .5rem 0 .8rem; }
+  ul, ol { padding-left: 1.3rem; margin: .4rem 0 .9rem; }
+  li { margin: .25rem 0; }
+  a { color: var(--accent); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; background: var(--code-bg); padding: .08rem .35rem; border-radius: 4px; word-break: break-word; }
+  pre { background: var(--code-bg); padding: .85rem 1rem; border-radius: 8px; overflow-x: auto; font-size: .84rem; line-height: 1.5; margin: .6rem 0 1rem; }
+  pre code { background: none; padding: 0; font-size: inherit; word-break: normal; }
+  .toc { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: .8rem 1.2rem; margin: 1.2rem 0; }
+  .toc ol { columns: 2; column-gap: 2rem; margin: .2rem 0; }
+  .toc li { break-inside: avoid; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .9rem; margin: 1rem 0 1.4rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 10px; padding: .8rem 1rem; }
+  .card h3 { margin: 0 0 .1rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .card .big { font-size: 1.5rem; font-weight: 700; line-height: 1.2; margin: .1rem 0 .3rem; }
+  .card p { margin: 0; font-size: .92rem; }
+  .card.ok { border-left-color: var(--ok); }
+  .card.wait { border-left-color: var(--warn); }
+  .card.stop { border-left-color: var(--stop); }
+  .tablewrap { overflow-x: auto; margin: .6rem 0 1.2rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; background: var(--card); }
+  th, td { padding: .5rem .65rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: .08rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+  .badge.ready { background: var(--ok-soft); color: var(--ok); }
+  .badge.wait { background: var(--warn-soft); color: var(--warn); }
+  .badge.done { background: var(--accent-soft); color: var(--accent); }
+  .badge.parked { background: var(--code-bg); color: var(--muted); }
+  .callout { border-radius: 8px; padding: .7rem 1rem; margin: 1rem 0; border: 1px solid var(--border); background: var(--accent-soft); }
+  .callout.warn { background: var(--warn-soft); }
+  .callout.stop { background: var(--stop-soft); }
+  .callout p:first-child { margin-top: 0; }
+  .callout p:last-child { margin-bottom: 0; }
+  .decision { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: .9rem 1.1rem 1rem; margin: 1rem 0; break-inside: avoid; }
+  .decision h3 { margin: 0 0 .3rem; }
+  .decision .tag { color: var(--accent); font-weight: 700; margin-right: .4rem; }
+  .decision dl { margin: 0; }
+  .decision dt { font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: .6rem; }
+  .decision dd { margin: .1rem 0 0; }
+  details { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: .5rem 1rem; margin: .8rem 0; }
+  summary { cursor: pointer; font-weight: 600; padding: .25rem 0; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
+  @media (max-width: 640px) {
+    h1 { font-size: 1.7rem; }
+    .toc ol { columns: 1; }
+  }
+  @media print {
+    :root { --bg: #fff; --fg: #000; --muted: #444; --card: #fff; --border: #bbb; --accent: #0b5c7a; --accent-soft: #eef4f7; --code-bg: #f1f1f1; --ok-soft: #eef7f1; --warn-soft: #fbf3e3; --stop-soft: #fbeaea; }
+    body { font-size: 11pt; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-after: avoid; }
+    .card, .callout, table, pre { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <p class="eyebrow">IWAI Lough Derg Rally 50 &middot; Photo archive</p>
+  <h1>Photo archive report</h1>
+  <p class="lede">Where we stand, why we decided what we did, and how to watermark further rallies in bulk.</p>
+  <p class="meta">First written 19 October 2026 &middot; Refreshed 11 December 2026 &middot; Folders and website repo checked 11 December 2026 &middot; Script last changed 11 December 2026 &middot; Site: <a href="https://burked9.github.io/rally50/">burked9.github.io/rally50</a></p>
+</header>
+
+<div class="callout">
+  <p><strong>About this copy.</strong> This report was written as a working document for the archive's owner, so "you" in the decisions and the runbook means the owner. Paths starting with <code>~</code> or <code>$HOME</code> are on the owner's computer.</p>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#glance">At a glance</a></li>
+    <li><a href="#rules">What we are building, and the rules you set</a></li>
+    <li><a href="#layout">Folder layout</a></li>
+    <li><a href="#tools">The tools, and their limits</a></li>
+    <li><a href="#decisions">Decisions and why</a></li>
+    <li><a href="#rallies">Rally by rally</a></li>
+    <li><a href="#rally40">Rally 40 reference data</a></li>
+    <li><a href="#site">The website and the caption workflow</a></li>
+    <li><a href="#runbook">Runbook: watermarking in bulk</a></li>
+    <li><a href="#open">Open items, risks and parked work</a></li>
+    <li><a href="#lessons">Lessons learned</a></li>
+    <li><a href="#appendix">Appendix: decision log, rally 28 clusters, timeline, glossary</a></li>
+  </ol>
+</nav>
+
+<!-- ================= 1. AT A GLANCE ================= -->
+<h2 id="glance">1. At a glance</h2>
+
+<div class="cards">
+  <div class="card ok">
+    <h3>Live on the site</h3>
+    <p class="big">1,693 photos</p>
+    <p>Rallies 27 (14), 28 (70), 40 (888), 46 (400) and 47 (321) all have live galleries. No captions yet for 27, 28 or 40.</p>
+  </div>
+  <div class="card ok">
+    <h3>Script</h3>
+    <p class="big">Two new features</p>
+    <p>Rotation fix and location removal (on by default; <code>--keep-location</code> keeps it) added on 11 December and tested on copies. Not yet run on any rally folder.</p>
+  </div>
+  <div class="card wait">
+    <h3>Location data</h3>
+    <p class="big">11 live photos</p>
+    <p>When scanned on 11 December, rally 40's live set had 11 photos with GPS coordinates (section 7). Clean replacements have been prepared; they replace the Drive files in place (runbook 9.5).</p>
+  </div>
+  <div class="card">
+    <h3>Housekeeping</h3>
+    <p class="big">810 originals</p>
+    <p>Rally 40 originals with no live copy are still in <code>rally40/</code>, not yet moved to <code>rally50_culled/</code>.</p>
+  </div>
+</div>
+
+<div class="tablewrap">
+<table>
+  <thead>
+    <tr><th>Rally</th><th>Year</th><th>Source material</th><th>Prepared here</th><th class="num">Live photos</th><th>State</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>27</td><td>2002</td><td>15 small web images (432&times;324), no EXIF at all</td><td>14 kept and watermarked, 3 files culled</td><td class="num">14</td><td><span class="badge ready">Live</span></td></tr>
+    <tr><td>28</td><td>2003</td><td>84 photos from a Nikon E880 with an unset clock (<code>DSCN####</code>)</td><td>75 kept and watermarked, 9 culled</td><td class="num">70</td><td><span class="badge ready">Live</span> five prepared photos were not published</td></tr>
+    <tr><td>40</td><td>2015</td><td>1,715 photos from 12 camera and phone models</td><td>1,698 kept; 17 duplicates culled; your cull of the watermarked copies left 888</td><td class="num">888</td><td><span class="badge ready">Live</span></td></tr>
+    <tr><td>46</td><td>2023</td><td>Raw phone and UUID names</td><td>Not processed here</td><td class="num">400</td><td><span class="badge ready">Live</span></td></tr>
+    <tr><td>47</td><td>2024</td><td><code>YY-MM-DD_HH-MM-SS</code> names</td><td>Not processed here</td><td class="num">321</td><td><span class="badge ready">Live</span> partly captioned</td></tr>
+    <tr><td>Plaques</td><td>n/a</td><td>37 photos of brass plaques, converted to PNG</td><td>37 PNGs, not watermarked</td><td class="num">n/a</td><td><span class="badge done">Done</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Key takeaways</h3>
+<ul>
+  <li>The rename-and-watermark script now covers three very different sources: tiny pre-resized web images (rally 27), a compact camera with a dead clock (rally 28), and a multi-camera event with real timestamps (rally 40). All three are live.</li>
+  <li>Automatic duplicate removal is safe but small: it removed 17 of 1,715 photos in rally 40 (about 1%). The big reduction was yours: you culled the watermarked copies by hand to 888 photos, which is more than the 300 to 400 first targeted.</li>
+  <li>The website loads photos from Google Drive by file ID, so image size affects Drive and visitors, not GitHub.</li>
+  <li>The live rally 40 photos are the July full-size copies (about 2 MB each, 1.84 GB in all). Rebuilding them at web size is optional.</li>
+  <li>11 of the 888 live photos carried GPS coordinates when scanned on 11 December, because the July script copied the EXIF as it was. The script now removes location from its copies by default (<code>--keep-location</code> overrides that) and flags such photos in the log. Clean replacements for the 11 are prepared (sections 4, 7 and 9.5).</li>
+</ul>
+
+<!-- ================= 2. RULES ================= -->
+<h2 id="rules">2. What we are building, and the rules you set</h2>
+<p>The project is a photo archive for the 50th Lough Derg Rally (IWAI), shown on a static GitHub Pages site. Each rally year has a gallery page. Photos are stored on Google Drive and described by one JSON file per year. Every rule below was set by you, and each one has a reason.</p>
+
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Rule</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Originals are never modified.</td><td>It is an archive. Any rename or watermark mistake can be redone from the originals, and the originals are what you keep on the hard drive.</td></tr>
+    <tr><td>Watermark "IWAILoughDergRallyArchive", subtle.</td><td>Protect photos on a charity website without spoiling them ("not too intrusive").</td></tr>
+    <tr><td>About 300 photos per rally on the site (rally 40 was allowed 300 to 400; you kept 888).</td><td>Keeps each gallery browsable. As section 5 explains, this is a curation choice more than a storage limit.</td></tr>
+    <tr><td>Redundant photos are moved, not deleted, to <code>rally50_culled/</code>.</td><td>You copy them to a physical hard drive so they stop using OneDrive space, but nothing is lost.</td></tr>
+    <tr><td>Filenames are the capture time.</td><td>Alphabetical order becomes chronological, and each name is a short unique ID that contributors can quote when they send a caption. The site shows the filename under every photo.</td></tr>
+    <tr><td>Rallies 27 and 28: fail only true duplicates.</td><td>A dark or blurry single is not redundant with anything, and those rallies were already under the cap.</td></tr>
+    <tr><td>Plaque photos as PNG, rotated upright.</td><td>PNG "has served me well while building this website"; the photos were shot in mixed orientations.</td></tr>
+    <tr><td>Captions come from volunteers' spreadsheets.</td><td>Your existing CSV-to-JSON workflow (section 8) turns a filled-in sheet into the gallery data.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= 3. LAYOUT ================= -->
+<h2 id="layout">3. Folder layout</h2>
+<p>Counts verified on 11 December 2026. Everything lives under <code>~/Library/CloudStorage/OneDrive-Personal/work/RALLY50/</code> (OneDrive), except the scripts.</p>
+<pre><code>RALLY50/
+  plaques/rallyplaques/converted/   37 PNG plaque photos (done)
+  rally 27/                         14 originals
+      watermarked/                  14 website copies (all 14 live)
+      2006posters/                  10 poster scans, deliberately untouched
+  rally 28/                         75 originals
+      watermarked/                  75 website copies (70 live)
+  rally40/                          1,698 originals
+      watermarked/                  888 copies after your cull (the same 888 are live)
+  rally50_culled/
+      rally 27/                     3 files  (1 photo + 2 poster copies)
+      rally 28/                     9 photos
+      rally40/                      17 photos
+  rally50_extraction.xlsx           your programme/article tracker (years, permissions, live status)
+  (also now here: photos for the 2015 flag presentation page, brochure PDFs, and printouts of the site)
+
+~/plaque_renamer/                   the scripts, and this report</code></pre>
+<p><code>rally50_culled/</code> still sits on OneDrive: 29 files so far (3 + 9 + 17). It is the pile you copy to the hard drive and then clear from the cloud.</p>
+
+<!-- ================= 4. TOOLS ================= -->
+<h2 id="tools">4. The tools, and their limits</h2>
+<p>All scripts are in <code>~/plaque_renamer/</code> and need Python 3 with Pillow (<code>pip3 install pillow</code>). Only the burst script also needs <code>imagehash</code>.</p>
+
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Script</th><th>What it does</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>rename_and_watermark.py</code></td><td>The main tool. Reads every photo in a folder, renames it from its capture time, adds the watermark, and writes the result to a <code>watermarked/</code> subfolder. Originals are untouched.</td><td><span class="badge ready">In use</span></td></tr>
+    <tr><td><code>rename_plaque_photos.py</code> and <code>finalize_rotation_and_year.py</code></td><td>The plaque pipeline: HEIC to PNG, rotation, naming as <code>&lt;photo date&gt;_&lt;plaque year&gt;.png</code>. OCR could not read the embossed brass, so the years and rotations were supplied by eye and applied by the finalise script.</td><td><span class="badge done">Finished</span></td></tr>
+    <tr><td><code>detect_bursts.py</code></td><td>Compares each photo with its filename neighbour using a perceptual hash. Found nothing usable on rally 28.</td><td><span class="badge parked">Superseded</span></td></tr>
+    <tr><td>Rally 40 scan, timestamp-clustering and quality-sampling scripts</td><td>One-off scripts run from a temporary scratch folder that is cleared periodically. They are not part of your saved projects; their results are recorded in this report.</td><td><span class="badge parked">Not saved</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>How <code>rename_and_watermark.py</code> behaves today</h3>
+<ul>
+  <li><strong>Usage:</strong> <code>python3 rename_and_watermark.py "/path/to/folder" [--max-edge PIXELS] [--quality 1-95] [--keep-location] [--dry-run] [--text "..."] [--opacity 0.4]</code></li>
+  <li><strong>Watermark:</strong> "IWAILoughDergRallyArchive", white text with a black outline at 40% opacity, bottom-right, font size equal to the shorter image side divided by 28 (minimum 14 px).</li>
+  <li><strong>Output:</strong> written to <code>watermarked/</code>. By default the copies keep their original size at JPEG quality 95. <code>--max-edge 2000</code> shrinks photos so the longest side is at most 2000 px (smaller photos are left alone, nothing is enlarged) and <code>--quality 85</code> sets the JPEG quality. The shrink happens before the watermark is drawn, so the mark scales with the final size. JPEGs are saved optimised and progressive: the same picture in a smaller file.</li>
+  <li><strong>Straightening:</strong> a photo that relies on an EXIF rotation flag to display upright (common with phone photos) is turned upright in the copy and the flag is removed, so the watermark always sits bottom-right as viewed. Photos with no flag are untouched. This is always on.</li>
+  <li><strong>Location data:</strong> by default the GPS block is removed from the copies and everything else in the EXIF (camera, dates) is kept, because the copies go on a public website. <code>--keep-location</code> leaves the GPS block in. Originals are never touched either way. The earlier <code>--strip-location</code> option is still accepted but does nothing now, so older commands keep working.</li>
+  <li><strong>Names:</strong> <code>YYYY-MM-DD_HH-MM-SS.jpg</code> from the EXIF capture date (<code>DateTimeOriginal</code>, falling back to <code>DateTime</code>). Photos taken in the same second get <code>_1</code>, <code>_2</code>. If there is no usable date the original filename is kept.</li>
+  <li><strong>The log:</strong> one line per photo, <code>original  -&gt;  watermarked/newname</code>, with bracketed flags where relevant: <code>[no EXIF date, kept original filename]</code>, <code>[rotation flag N, straightened]</code> and <code>[has GPS location, removed from copy]</code> (or <code>[has GPS location, kept in copy]</code> with <code>--keep-location</code>). The last lines say how many photos were resized, straightened and carry GPS coordinates. A dry run shows the same flags before anything is written, so it doubles as a check of what a new set contains.</li>
+  <li><strong>Scope:</strong> JPG, JPEG, PNG and TIFF files at the top level of the folder only (no subfolders, no HEIC). <code>--dry-run</code> prints the plan and writes nothing.</li>
+</ul>
+
+<h3>What changed on 11 December 2026</h3>
+<p>You approved both additions, and later the same day asked for location removal to be on by default. They are in <code>rename_and_watermark.py</code>. The script has not been run on any rally folder; everything below was tested on copies in a temporary scratch folder.</p>
+<ol>
+  <li><strong>Straighten photos that rely on a rotation flag.</strong> Before, the watermark was drawn on the stored pixels, so a flagged photo showed the mark in the wrong corner. Now the photo is turned upright first and the flag is removed from the copy.</li>
+  <li><strong>Location removal, on by default.</strong> The GPS block is removed from the copies. Camera, model and both dates are kept. <code>--keep-location</code> leaves the location in. It first arrived as an opt-in <code>--strip-location</code> and was made the default later on 11 December, because a forgotten option on a future run would publish coordinates; <code>--strip-location</code> is still accepted and now does nothing. If the EXIF cannot be rewritten for some photo, that photo is saved with no EXIF at all rather than risk keeping the location.</li>
+  <li><strong>Pre-flight flags (an extra I added).</strong> The log and the dry run now flag photos with a rotation flag or GPS coordinates and print counts. It means a dry run tells you, before anything is written, whether a new set contains photos that will be straightened or that carry location data. Log lines for photos with neither are unchanged.</li>
+</ol>
+<p>Photos with no rotation flag and no GPS block come out byte-for-byte identical to the 19 October version. So do photos with location data when <code>--keep-location</code> is used. With the default, such a photo differs only in that the GPS block is gone: the same picture, and every other EXIF tag unchanged.</p>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Test (on copies)</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>All eight EXIF rotation values (1 to 8), generated 900&times;600 photos with an asymmetric pattern</td><td>For flags 2 to 8 the output is upright (it matches Pillow's own "upright" version), the flag is removed, and the watermark is bottom-right as viewed. The 19 October script put the mark in the wrong place for flags 2, 3, 4, 6, 7 and 8 (bottom-left, top-left or top-right); flags 1 and 5 happened to be right.</td></tr>
+    <tr><td>Default location removal on generated photos with GPS (including one with a rotation flag and one with an empty GPS block) and on two real rally 40 photos with coordinates (iPhone 5s, HTC One M8)</td><td>GPS block gone; camera, model and both dates kept. A photo with both a rotation flag and GPS was handled correctly.</td></tr>
+    <tr><td>The same photos with <code>--keep-location</code></td><td>Location kept, with the same values as the original.</td></tr>
+    <tr><td>Eight real photos from different cameras (Canon, Nikon, Sony, iPhone 5 and 5s, HTC, Samsung phone, one with no EXIF), a generated edited-date case and two real photos with coordinates: 19 October script against the new script, at full size and at web-size settings</td><td>With <code>--keep-location</code>, all eleven outputs are byte-for-byte identical in both modes. With the default, the five photos with no GPS block are byte-identical, and the six with a GPS block have the same picture and the same EXIF apart from the GPS block.</td></tr>
+    <tr><td>Dry run, with and without <code>--keep-location</code></td><td>Flags, counts and the settings line shown, with "would be" wording in a dry run.</td></tr>
+    <tr><td>Both <code>--keep-location</code> and <code>--strip-location</code> together; the old <code>--strip-location</code> on its own</td><td>Refused with a clear message when combined. On its own it gives the same files as the default.</td></tr>
+    <tr><td>Clean replacements for the 11 live rally 40 photos with coordinates, made from the originals (runbook 9.5)</td><td>All 11 have no GPS block, keep camera and dates, and have the same names and dimensions as the live files. Compared with the live files the pictures are pixel-for-pixel identical, and the files are about 30% smaller.</td></tr>
+    <tr><td>Invalid options (<code>--max-edge 0</code>, <code>--quality 120</code>)</td><td>Still rejected with a clear message.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Earlier changes (19 October 2026)</h3>
+<ul>
+  <li><strong>Capture date.</strong> The script now reads <code>DateTimeOriginal</code> from the EXIF sub-record and falls back to <code>DateTime</code> only if it is missing or unusable. Before, it only ever saw <code>DateTime</code>, which can be an edit time. Zeroed dates still count as "no usable date".</li>
+  <li><strong>Web sizing.</strong> <code>--max-edge PIXELS</code> and <code>--quality 1-95</code>. With neither, copies keep their full size at quality 95.</li>
+  <li><strong>Optimised, progressive JPEGs</strong> (an extra): the same picture in files 26 to 30% smaller, and the docstring corrected. The July version is kept as <code>rename_and_watermark_before_2026-10-19.py</code>.</li>
+</ul>
+
+<div class="callout warn">
+  <p><strong>Still open in the script:</strong></p>
+  <ol>
+    <li><strong>Unreadable files are reported as "no EXIF date".</strong> Any read error counts as "no date", so a dated photo that fails to load (for example because OneDrive has not downloaded it) is renamed as if undated. This happened to one rally 40 photo in July. A fix would report unreadable files separately and retry them; it needs your OK.</li>
+    <li><strong>It overwrites same-named files in <code>watermarked/</code> and never removes stale ones.</strong> Old copies of rejected photos would stay and could be uploaded by mistake.</li>
+    <li><strong>No "only these files" option.</strong> It processes everything in the folder. No HEIC support (only the plaque script converts HEIC).</li>
+    <li><strong>Colour profiles are not copied.</strong> The library only keeps an ICC profile if told to. None of the 1,660 rally 40 originals I could read carries one, so nothing is lost there. Wide-gamut phone photos from newer rallies might come out slightly duller; I have not checked rallies 46 or 47.</li>
+  </ol>
+</div>
+
+<!-- ================= 5. DECISIONS ================= -->
+<h2 id="decisions">5. Decisions and why</h2>
+<p>Eighteen decisions, in the order they matter for the bulk run. Where a choice was yours, it says so. The explicit options you picked are logged in the appendix.</p>
+
+<article class="decision">
+  <h3><span class="tag">D1</span>Originals are never modified</h3>
+  <dl>
+    <dt>Decision</dt><dd>Every script reads the originals and writes new files into a <code>watermarked/</code> subfolder. Duplicates are moved, never deleted.</dd>
+    <dt>Why</dt><dd>This is an archive. A naming or watermark mistake can be redone from the originals, and the originals are what you store on the hard drive.</dd>
+    <dt>Evidence</dt><dd>Applied to rallies 27, 28 and 40.</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D2</span>A subtle bottom-right watermark, scaled to the image</h3>
+  <dl>
+    <dt>Decision</dt><dd>"IWAILoughDergRallyArchive" in white with a black outline at 40% opacity, with the font size set by the shorter side of the image.</dd>
+    <dt>Why</dt><dd>You wanted to protect photos on a charity site without being intrusive. Scaling to the image keeps the mark the same relative size on a 435&times;580 scan and a 5184&times;3456 camera frame.</dd>
+    <dt>Evidence</dt><dd>Checked on a rally 28 photo (legible over a dark hull); you confirmed it "worked perfectly". All 888 live rally 40 photos have no rotation flag, so the mark sits bottom-right as viewed. Photos that do carry a flag are straightened first (D17).</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D3</span>Rename by capture time</h3>
+  <dl>
+    <dt>Decision</dt><dd><code>YYYY-MM-DD_HH-MM-SS.jpg</code>, with <code>_1</code>, <code>_2</code> for same-second shots.</dd>
+    <dt>Why</dt><dd>Alphabetical order becomes chronological. That matters most in rally 40, where 12 camera and phone models are merged into one timeline. Each name is also a short unique ID that contributors can quote, and the site shows the filename under every photo.</dd>
+    <dt>Evidence</dt><dd>Rally 40 now runs from <code>2015-07-11_17-41-21.jpg</code> to <code>2015-07-18_20-30-31.jpg</code>; two shots in one second came out as <code>..._20-45-16.jpg</code> and <code>..._20-45-16_1.jpg</code>. The year format for future rallies is still to be confirmed (section 10, item 3). Since 19 October the date comes from the true capture-time field (section 4).</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D4</span>No usable date: keep the original filename, never use file modified time</h3>
+  <dl>
+    <dt>Decision</dt><dd>Photos without an EXIF date keep their original name and are still watermarked. You chose this ("Keep original filename as-is") and later said a few fallback-named files are fine as long as most are renamed.</dd>
+    <dt>Why</dt><dd>Rally 28's dates were zeroed (<code>0000:00:00 00:00:00</code>). OneDrive file times show when a file was synced, not when it was shot, and they were not even in capture order. Using them would invent a wrong order.</dd>
+    <dt>Evidence</dt><dd>84 of 84 rally 28 files and 52 of 1,698 rally 40 files took this path in the July runs. A re-check on 19 October found that rally 28 and rally 27 really have no dates (section 6), but 2 of the 52 rally 40 files do (section 7).</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D5</span>Cull first, then watermark the survivors</h3>
+  <dl>
+    <dt>Decision</dt><dd>For rally 40 the duplicates were removed before watermarking. You then culled the watermarked copies by hand, and the survivors are the published set.</dd>
+    <dt>Why</dt><dd>Watermarking is the slow step, so there is no point processing photos you will discard. Rally 28 went the other way (watermark everything, then cull) because you asked for rename and watermark first and it was only 84 photos.</dd>
+    <dt>Evidence</dt><dd>Rally 40: 17 duplicates moved out, 1,698 files processed, then your cull to 888.</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D6</span>Rally 28: every photo reviewed by eye, only true duplicates removed</h3>
+  <dl>
+    <dt>Decision</dt><dd>Claude viewed all 84 photos one at a time. A photo was failed only if it was the same moment as another shot. Dark or blurry singles stayed.</dd>
+    <dt>Why</dt><dd>Perceptual hashing found nothing usable: distances between neighbouring photos ranged from 16 to 38 out of 64, with no clear gap between duplicates and different shots. With no dates, filename neighbours were not known to be taken seconds apart. You chose visual review ("Claude reviews each cluster visually"), chose to go one by one for accuracy, and said "only fail true duplicates".</dd>
+    <dt>Evidence</dt><dd>7 duplicate clusters, 9 photos culled (two were the same shot rotated 90 degrees). 75 kept, well under the 300 cap. Details in the appendix.</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D7</span>Rally 27: skip the poster scans, cull the exact copies</h3>
+  <dl>
+    <dt>Decision</dt><dd>The 12 poster scans in <code>2006posters/</code> were left alone, except two that were byte-for-byte copies of photos in the main folder; those two went to <code>rally50_culled/</code>. One near-duplicate photo (<code>more scarriff.jpg</code>) was culled too.</dd>
+    <dt>Why</dt><dd>Posters are flyers rather than photos. Checksums (MD5) proved the two copies were identical. You chose "Skip it entirely" and "Cull the poster-folder copy".</dd>
+    <dt>Evidence</dt><dd><code>cheese and wine.jpg</code> matched <code>rally poster 086.jpg</code>, and <code>talent competition.jpg</code> matched <code>rally poster 099.jpg</code>. Similar-looking names elsewhere (the two "cheese and wine" files) were different photos, so nothing was removed by name alone.</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D8</span>Rally 40 duplicates: timestamp first, picture second</h3>
+  <dl>
+    <dt>Decision</dt><dd>Photos from the same camera within 3 seconds are candidates. They count as duplicates only if a perceptual hash also says they look the same (distance 8 or less out of 64). The largest file in each group is kept.</dd>
+    <dt>Why</dt><dd>Rally 40 has real timestamps for 97% of its photos, so closeness in time is known, not guessed. Rally 28's hashing failed because filename neighbours are not time neighbours. Requiring both signals keeps the cut conservative, and the largest file is a cheap stand-in for the sharpest.</dd>
+    <dt>Evidence</dt><dd>215 candidate clusters (501 photos) became only 16 confirmed groups (33 photos), so 17 photos were culled, about 1% of the set. 468 of the candidates were different shots taken in quick succession.</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D9</span>Keep the undated rally 40 photos (52 in July, 50 after re-check) for your manual pass</h3>
+  <dl>
+    <dt>Decision</dt><dd>No blanket cull of photos without EXIF.</dd>
+    <dt>Why</dt><dd>The first instinct was that they were phone screenshots. Samples showed most are real rally photos: moody boat shots (00018 to 00030), kids on a boat (01585), and a drone photograph of the whole marina (01682, one of the best in the set). Only two small portraits that look like a formal dinner (01716, 01717) seem unrelated to the rally.</dd>
+    <dt>Evidence</dt><dd>Spot check of four photos. In July these 52 kept their <code>Rally 40 #####.jpg</code> names, so they sort together as one block after all the dated files. Two of them turn out to have real dates (section 7).</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D10</span>Technical (blur and exposure) culling: measured, then parked</h3>
+  <dl>
+    <dt>Decision</dt><dd>No automatic quality filter. You culled by hand, going roughly hour by hour: rally 40 went from 1,698 to 888 photos.</dd>
+    <dt>Why</dt><dd>On 88 photos spread across rally 40, only about 4.5% were genuinely poor (roughly 80 of 1,698; plausible range 30 to 190). A simple rule would have flagged about 20% (roughly 350), around five in six wrongly. The sharpness score mostly measures how much texture a scene has, so calm water, grey sky and white marquee walls look "soft", and the dark pirate-night and dusk band shots trip the exposure test. It cannot see closed eyes or judge which photo matters. Your aim of one photo per competition or boat is a judgement call.</dd>
+    <dt>Evidence</dt><dd>Contact-sheet review of every flagged photo. Same-moment grouping looked like the bigger lever: 46% of photos are within 10 seconds of the previous one and 71% within 30 seconds (upper bounds, because time alone lumps different subjects together).</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D11</span>Build the upload set from the originals, at web size</h3>
+  <dl>
+    <dt>Decision</dt><dd>After the cull, make the final files in one pass from the originals: about 2000 px on the long edge, JPEG quality about 85 (about 450 KB each). Since 19 October the script can do this: <code>--max-edge 2000 --quality 85</code>. The live rally 40 set was published from the full-size July copies instead, so a rebuild stays optional.</dd>
+    <dt>Why</dt><dd>Today's rally 40 copies are full size at quality 95: 3.47 GB for 1,698 photos, against 1.43 GB for the originals (2.4 times larger). Shrinking them would compress twice. The site shows 400 px thumbnails and opens the uploaded file on click, so 2000 px is plenty.</dd>
+    <dt>Evidence</dt><dd>Test on 30 photos: 1600 px at q80 averaged 265 KB; 2000 px at q80, 384 KB; 2000 px at q85, 450 KB; 2400 px at q85, 605 KB. For 400 photos that is about 104, 150, 176 and 236 MB.</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D12</span>Photos live on Google Drive, so the 300 to 400 cap is about curation</h3>
+  <dl>
+    <dt>Decision</dt><dd>Treat the cap as a curation choice, not a storage limit. Image size is still worth keeping modest.</dd>
+    <dt>Why</dt><dd>The gallery reads <code>data/rally_&lt;year&gt;.json</code> and loads each photo from Drive by file ID, so GitHub's repository limits do not apply. Image size only affects Drive storage and how fast a photo opens. At web size, all 1,698 rally 40 photos would be roughly 450 to 770 MB.</dd>
+    <dt>Evidence</dt><dd>The inline script on every year page of the site. Rally 40 ended at 888 photos, which is your call: at web size that would be about 0.4 GB.</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D13</span>Captions through spreadsheets that sync to JSON; filenames final before upload</h3>
+  <dl>
+    <dt>Decision</dt><dd>Keep your CSV workflow, with the filename as the key.</dd>
+    <dt>Why</dt><dd><code>sync_csv_to_json.py</code> matches caption rows to JSON entries by <code>alt</code>, which holds the filename. Renaming a photo after it is uploaded would break that match.</dd>
+    <dt>Evidence</dt><dd>The scripts and CSV files in the website repo (section 8).</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D14</span>Plaques: PNG, upright, years read by eye, not watermarked</h3>
+  <dl>
+    <dt>Decision</dt><dd>37 plaque photos converted from HEIC to PNG, rotated per photo, named <code>&lt;photo date&gt;_&lt;plaque year&gt;.png</code>, and left unwatermarked.</dd>
+    <dt>Why</dt><dd>OCR could not read embossed brass, so Claude read each plaque directly at your request. Rotation had to be per photo because the shots were in mixed orientations. PNG has served you well on the site. On 2 October you said the plaques do not need watermarking.</dd>
+    <dt>Evidence</dt><dd>37 files in <code>plaques/rallyplaques/converted/</code>, for example <code>2026-07-11_14-43-18_1994.png</code>.</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D15</span>Work around OneDrive and disk limits instead of fighting them</h3>
+  <dl>
+    <dt>Decision</dt><dd>Per-file time limits on every scan, a retry of only the failures, no full scan while files were online-only, and "Always keep on this device" before bulk runs.</dd>
+    <dt>Why</dt><dd>OneDrive shows real file sizes for online-only files but downloads each one when it is opened (about 22 seconds a file in July, about 13 in October). In July the disk was 99% full (1.9 GB free of 228 GB), and reads failed with "Operation canceled" after 11 minutes. At that pace a full scan would have taken about 8 hours.</dd>
+    <dt>Evidence</dt><dd>After space was freed and the Mac restarted, the scan finished: 1,613 dated, 50 undated and 51 unresolved; the 51 resolved on retry or in the real run.</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D16</span>Theme tags (boat, person, prizegiving, competition, group) parked</h3>
+  <dl>
+    <dt>Decision</dt><dd>Not pursued after the first five photos.</dd>
+    <dt>Why</dt><dd>You put rename and watermark first and asked for the caption and theme system to wait. Only DSCN1407 to DSCN1411 were tagged ("boat" and "person"), and those tags were never saved.</dd>
+    <dt>Evidence</dt><dd>Conversation history only. The metadata CSV's <code>Category</code> column is the natural home if you revisit it.</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D17</span>Straighten photos that rely on a rotation flag, always</h3>
+  <dl>
+    <dt>Decision</dt><dd>The script now turns a photo upright in the copy when the original relies on an EXIF rotation flag, and removes the flag. There is no switch for it.</dd>
+    <dt>Why</dt><dd>The watermark is drawn on the stored pixels. For a flagged photo that put the mark in the wrong place as viewed, and a portrait phone photo could show it on its side. Doing it for every flagged photo is safe: photos with no flag come out byte-for-byte as before, and none of the 888 live rally 40 photos has a flag, so nothing already published would change. Baking the rotation in also makes the photo look the same in viewers that ignore the flag.</dd>
+    <dt>Evidence</dt><dd>Tested on all eight flag values. Phone photos from newer rallies (46 and 47) are the likely beneficiaries; I have not checked them.</dd>
+  </dl>
+</article>
+
+<article class="decision">
+  <h3><span class="tag">D18</span>Location data: removed by default, kept on request</h3>
+  <dl>
+    <dt>Decision</dt><dd>The script removes the GPS block from its copies and keeps the rest of the EXIF (camera, dates). <code>--keep-location</code> leaves the location in. The log flags every photo carrying coordinates either way.</dd>
+    <dt>Why</dt><dd>It first arrived on 11 December as an opt-in option, <code>--strip-location</code>. You then agreed to make removal automatic: the photos go on a public website, nothing on the site uses GPS data from the copies, and a forgotten option on a future run would publish coordinates. The originals keep their location, so nothing is lost; if location is ever wanted for the <code>Location</code> field, it can be read from the originals. Removing only the GPS block keeps the camera and date information.</dd>
+    <dt>Evidence</dt><dd>In the live rally 40 set, 11 of 888 photos carried coordinates when scanned on 11 December (section 7); clean replacements are prepared (runbook 9.5). Tested on generated and real photos (section 4).</dd>
+  </dl>
+</article>
+
+<!-- ================= 6. RALLY BY RALLY ================= -->
+<h2 id="rallies">6. Rally by rally</h2>
+
+<h3>Rally 27 (2002): live, 14 photos</h3>
+<ul>
+  <li><strong>Contents:</strong> 15 small photos (432&times;324, descriptive names such as <code>dinner.jpg</code>; re-checked on 19 October: no EXIF at all, so no date and no camera information), a <code>list.txt</code>, and a <code>2006posters/</code> folder of 12 poster scans.</li>
+  <li><strong>Result:</strong> 14 originals kept and watermarked under their own names, and all 14 are live. Culled: <code>more scarriff.jpg</code> (same marina viewpoint as <code>scarriff.jpg</code>) plus the two poster copies. 10 poster scans left in place.</li>
+</ul>
+
+<h3>Rally 28 (2003): live, 70 photos</h3>
+<ul>
+  <li><strong>Contents:</strong> 84 photos <code>DSCN1407.JPG</code> to <code>DSCN1490.JPG</code> from a compact camera, with dates zeroed and file times unreliable.</li>
+  <li><strong>Result:</strong> all 84 watermarked under their own names, then reviewed one by one. 9 photos culled in 7 clusters; 75 kept and watermarked. 70 of the 75 were published; five prepared photos were held back (nothing to do unless that was unintended).</li>
+  <li><strong>Why they were not renamed (re-checked on 19 October):</strong> every one of the 84 files, kept and culled, comes from a Nikon E880 whose clock was never set. All three EXIF date fields (<code>DateTime</code>, <code>DateTimeOriginal</code>, <code>DateTimeDigitized</code>) hold <code>0000:00:00 00:00:00</code>, so no usable date exists anywhere in the files. The <code>DSCN####</code> numbers are the camera's own counter and still sort in shooting order.</li>
+</ul>
+
+<h3>Rally 40 (2015): live, 888 photos</h3>
+<ul>
+  <li><strong>Contents:</strong> 1,715 JPEGs named <code>Rally 40 00002.jpg</code> to <code>Rally 40 01717.jpg</code> (one gap, 00003). These numbers come from an earlier consolidation, not from the cameras, and all file times read March 2016, so they say nothing about when photos were taken. Sources: 12 camera and phone models over 11 to 18 July 2015.</li>
+  <li><strong>What was done here:</strong> 17 duplicates culled by the script, then 1,698 copies renamed by capture time (1,646) or kept under their original name (52) and watermarked at full size.</li>
+  <li><strong>What you did:</strong> culled the watermarked copies by hand to 888. The live gallery (since 18 November) matches the local <code>rally40/watermarked/</code> folder name for name: 870 date-named files, 18 still named <code>Rally 40 #####.jpg</code>, and 9 with an <code>_N</code> suffix.</li>
+  <li><strong>Not yet done:</strong> the 810 originals with no live copy are still in <code>rally40/</code>; nothing has been moved to <code>rally50_culled/rally40/</code> beyond the 17 July duplicates. Reference data is in section 7.</li>
+</ul>
+
+<h3>Plaques: finished</h3>
+<ul>
+  <li>37 PNG files, named with the photo date and the plaque year. No further work needed. The site's plaque pages (with brochure artwork for some rallies) were added by you since October.</li>
+</ul>
+
+<h3>Rallies 46 (2023) and 47 (2024): live, not processed here</h3>
+<ul>
+  <li>Not in the <code>RALLY50/</code> folder. The site has 400 photos for 2023 and 321 for 2024; 2024 is partly captioned. Whether they are watermarked is unknown to me.</li>
+</ul>
+
+<!-- ================= 7. RALLY 40 DATA ================= -->
+<h2 id="rally40">7. Rally 40 reference data</h2>
+
+<h3>Where the photos came from</h3>
+<p>Camera counts are from the 1,613 photos with a date confirmed at scan time. A further 50 dated photos were resolved later and are not broken down. In July, 1,663 of the 1,715 photos (97%) had a usable date and 52 did not; after the 19 October re-check it is 1,665 dated and 50 undated. A twelfth model, a Microsoft Lumia 930 phone, turned up in that re-check (one photo, 01715, not counted in the table below).</p>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Camera or phone</th><th class="num">Photos</th></tr></thead>
+  <tbody>
+    <tr><td>Canon EOS 600D</td><td class="num">1,286</td></tr>
+    <tr><td>Nikon D5000</td><td class="num">106</td></tr>
+    <tr><td>Apple iPhone 5s</td><td class="num">74</td></tr>
+    <tr><td>Panasonic DMC-TZ3</td><td class="num">38</td></tr>
+    <tr><td>Sony DSLR-A350</td><td class="num">27</td></tr>
+    <tr><td>Panasonic DMC-FZ38</td><td class="num">26</td></tr>
+    <tr><td>Apple iPhone 5</td><td class="num">21</td></tr>
+    <tr><td>Samsung PL210/PL211 (compact)</td><td class="num">16</td></tr>
+    <tr><td>Samsung GT-I9195 (phone)</td><td class="num">15</td></tr>
+    <tr><td>HTC One M8</td><td class="num">3</td></tr>
+    <tr><td>Olympus VR310</td><td class="num">1</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>When they were taken</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Day (July 2015)</th><th class="num">Date-named photos</th></tr></thead>
+  <tbody>
+    <tr><td>Sat 11</td><td class="num">2</td></tr>
+    <tr><td>Sun 12</td><td class="num">260</td></tr>
+    <tr><td>Mon 13</td><td class="num">135</td></tr>
+    <tr><td>Tue 14</td><td class="num">563</td></tr>
+    <tr><td>Wed 15</td><td class="num">274</td></tr>
+    <tr><td>Thu 16</td><td class="num">283</td></tr>
+    <tr><td>Fri 17</td><td class="num">105</td></tr>
+    <tr><td>Sat 18</td><td class="num">24</td></tr>
+    <tr><th>Total</th><th class="num">1,646</th></tr>
+  </tbody>
+</table>
+</div>
+<p>The photos fall into 76 distinct hours. The median hour has 5 photos, the busiest has 183, and 10 hours have more than 40. That uneven spread is why a per-hour review would need uneven chunks.</p>
+
+<h3>The 52 photos that kept their original name in July</h3>
+<p>On 19 October I re-read all 52 with the corrected date lookup. <strong>50 have no EXIF at all</strong> (no date and no camera). <strong>2 do have dates</strong> and were labelled "undated" wrongly, for two different reasons (rows marked below). After your cull, 18 of the 52 are in the live set (listed here by what they are, not individually).</p>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Files</th><th class="num">Count</th><th>What they look like</th></tr></thead>
+  <tbody>
+    <tr><td>00018 to 00030</td><td class="num">13</td><td>2048&times;1360 boat and lake photos. Real rally content. No EXIF at all.</td></tr>
+    <tr><td>00490</td><td class="num">1</td><td><strong>Has a date.</strong> Canon EOS 600D, taken 14 July 2015 at 13:58:19. It was treated as undated in July, most likely because OneDrive failed to deliver the file during the run and the old script counted any read error as "no date". It is not in the live set.</td></tr>
+    <tr><td>01585, 01590</td><td class="num">2</td><td>Full-size photos, for example kids on a boat. Real content. No EXIF at all.</td></tr>
+    <tr><td>01682 to 01684</td><td class="num">3</td><td>Odd sizes. 01682 is a drone photograph of the whole marina, worth featuring.</td></tr>
+    <tr><td>01685 to 01695</td><td class="num">11</td><td>1080&times;1920 phone-shaped frames.</td></tr>
+    <tr><td>01696 to 01714</td><td class="num">19</td><td>1280&times;720 frames; one inspected was a band on stage.</td></tr>
+    <tr><td>01715</td><td class="num">1</td><td><strong>Has a date.</strong> Microsoft Lumia 930 phone, taken 15 July 2015 at 10:53:59. The date sits in the part of the EXIF the old lookup could not see (the bug fixed on 19 October). It is live under its old name; the updated script would call it <code>2015-07-15_10-53-59.jpg</code>.</td></tr>
+    <tr><td>01716, 01717</td><td class="num">2</td><td>Small 435&times;580 portraits at a formal dinner. Possibly unrelated to the rally.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Duplicate removal funnel</h3>
+<ul>
+  <li>1,715 photos &rarr; 501 had a same-camera neighbour within 3 seconds (215 candidate clusters).</li>
+  <li>Of those, 33 photos in 16 groups also looked identical (hash distance 8 or less). The largest file in each group was kept.</li>
+  <li>17 photos culled &rarr; 1,698 remain.</li>
+</ul>
+
+<h3>File sizes</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Set</th><th class="num">Total</th><th class="num">Average per photo</th></tr></thead>
+  <tbody>
+    <tr><td>Originals (1,698)</td><td class="num">1.43 GB</td><td class="num">825 KB</td></tr>
+    <tr><td>July watermarked copies (1,698, full size, quality 95)</td><td class="num">3.47 GB</td><td class="num">about 2.0 MB</td></tr>
+    <tr><td>Live set after your cull (888 of those copies)</td><td class="num">1.84 GB</td><td class="num">about 2.0 MB</td></tr>
+    <tr><td>Web size test: 1600 px, quality 80</td><td class="num">about 104 MB per 400</td><td class="num">265 KB</td></tr>
+    <tr><td>Web size test: 2000 px, quality 80</td><td class="num">about 150 MB per 400</td><td class="num">384 KB</td></tr>
+    <tr><td>Web size test: 2000 px, quality 85 (recommended)</td><td class="num">about 176 MB per 400</td><td class="num">450 KB</td></tr>
+    <tr><td>Web size test: 2400 px, quality 85</td><td class="num">about 236 MB per 400</td><td class="num">605 KB</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Location data in the live set</h3>
+<p>The July script copied each photo's EXIF as it was, so any GPS position in an original was also in the published copy. On 11 December I scanned all 888 live rally 40 photos. <strong>11 of them (1.2%) carried a real latitude and longitude.</strong> A further 56 carried an empty GPS block: the camera or phone wrote the section but recorded no position. The individual filenames are deliberately not listed in this report, because the repo is public.</p>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Camera or phone</th><th class="num">Live photos</th><th class="num">With a GPS block</th><th class="num">With a position</th></tr></thead>
+  <tbody>
+    <tr><td>Nikon D5000</td><td class="num">44</td><td class="num">44</td><td class="num">0</td></tr>
+    <tr><td>Apple iPhone 5s</td><td class="num">38</td><td class="num">9</td><td class="num">9</td></tr>
+    <tr><td>Samsung GT-I9195 (phone)</td><td class="num">11</td><td class="num">11</td><td class="num">0</td></tr>
+    <tr><td>HTC One M8</td><td class="num">2</td><td class="num">2</td><td class="num">2</td></tr>
+    <tr><td>Microsoft Lumia 930</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+    <tr><td>Everything else (Canon, Panasonic, Sony, iPhone 5, Samsung compact, Olympus, undated files)</td><td class="num">792</td><td class="num">0</td><td class="num">0</td></tr>
+    <tr><th>Total</th><th class="num">888</th><th class="num">67</th><th class="num">11</th></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>What it means, and what was done.</strong> Until it is replaced, anyone who downloads one of those 11 files from Drive can read where the photo was taken. I have not looked at the positions themselves, only at whether they are present. Clean replacements for the 11 were made on 11 December from the originals, with the same filenames as the live files, so that each Drive file can be replaced in place (runbook 9.5). The script now removes location from its copies by default, so future runs will not publish it.</p>
+<p><strong>A possible addition: location as metadata.</strong> The site has a free-text <code>Location</code> field for each photo (for example "Mountshannon" or "Portumna"), and GPS positions could in principle help fill it. For rally 40 the data is too thin to matter: 11 photos out of 888, which could just as well be looked up by hand. Newer rallies may be richer, because phones record position by default (I have not checked rallies 46 and 47, and messaging apps often strip it). If this is explored, the safest route is a small read-only tool that writes each original photo's position into a private CSV for the owner to read, with the place names typed in by hand. Turning positions into place names automatically would need an outside lookup service and so send the positions elsewhere, which should not be done without the owner's agreement. Keep any such CSV out of the public repo. Because the script now removes location from its copies, such a tool would read the originals.</p>
+
+<details>
+  <summary>Technical-quality measurement and time-grouping figures (both parked)</summary>
+  <p><strong>Quality sample (88 photos spread across the set, 85% Canon):</strong></p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th></th><th class="num">In the sample</th><th class="num">Scaled to 1,698</th></tr></thead>
+    <tbody>
+      <tr><td>Flagged by a simple rule (soft, dark or blown out)</td><td class="num">18 (20%)</td><td class="num">about 350</td></tr>
+      <tr><td>Genuinely poor, by eye</td><td class="num">4 (4.5%)</td><td class="num">about 80 (range 30 to 190)</td></tr>
+      <tr><td>False alarms among those flagged</td><td class="num">15 of 18</td><td class="num">about 83%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The four genuinely poor photos were a soft barber-shop shot, a dim cluttered room, an empty grey sky, and a distant boat on an empty lake. Two of them are poor because of content rather than blur. I judged at thumbnail size, so mild softness cannot be ruled out.</p>
+  <p><strong>How many date-named photos sit close to the previous one (any camera):</strong></p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Gap to previous photo</th><th class="num">Photos</th><th class="num">Would remain if one kept per chain</th></tr></thead>
+    <tbody>
+      <tr><td>3 seconds or less</td><td class="num">309 (19%)</td><td class="num">1,337</td></tr>
+      <tr><td>10 seconds or less</td><td class="num">758 (46%)</td><td class="num">888</td></tr>
+      <tr><td>30 seconds or less</td><td class="num">1,176 (71%)</td><td class="num">470</td></tr>
+      <tr><td>60 seconds or less</td><td class="num">1,324 (80%)</td><td class="num">322</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>These are upper bounds. Time alone chains different subjects together, so a real grouping step would also compare the pictures and keep one or two per moment.</p>
+</details>
+
+<!-- ================= 8. SITE ================= -->
+<h2 id="site">8. The website and the caption workflow</h2>
+<p>The site is a static GitHub Pages site built with Pelican. The public repo is <code>github.com/burked9/rally50</code> (branch <code>main</code>). Its own <code>PROJECT_CONTEXT.md</code> is the full technical handover; this section covers only what matters for photos.</p>
+
+<h3>How a gallery page works</h3>
+<ul>
+  <li>Each year page (<code>archive/rallies/&lt;year&gt;/index.html</code>) loads <code>data/rally_&lt;year&gt;.json</code>. If the file is missing, the gallery stays empty. As of 11 December there are data files for 2002, 2003, 2015, 2023 and 2024: 14, 70, 888, 400 and 321 photos, 1,693 in all.</li>
+  <li>Each JSON entry carries a Google Drive file ID. The page shows Drive's 400 px thumbnail, 24 photos at a time with a "Load more" button, and opens the full Drive file in a new tab on click.</li>
+  <li>Fields per photo: <code>id</code>, <code>alt</code>, <code>People</code>, <code>Boat</code>, <code>Location</code>, <code>Category</code>, <code>Caption</code>, <code>Memory_Story</code>, <code>Unknown</code>. The text under each photo is <code>alt</code> (or the id if <code>alt</code> is empty), which is why <code>alt</code> should be the filename. <code>Unknown = true</code> shows a "NEEDS ID" flag.</li>
+</ul>
+
+<h3>Adding a rally's photos (the repo's "Playbook A")</h3>
+<ol>
+  <li>Upload the finished, watermarked photos to a Google Drive folder shared as "Anyone with the link, Viewer".</li>
+  <li>Run a short Google Apps Script over that folder. It writes <code>rally_YYYY.json</code>: one entry per file with the Drive <code>id</code>, the file name as <code>alt</code>, blank caption fields and <code>Unknown</code> set to false, sorted by name.</li>
+  <li>Save it as <code>content/data/rally_YYYY.json</code> in the repo.</li>
+  <li>Create a blank <code>rally_YYYY_metadata.csv</code> (the caption template) and register the pair in <code>sync_csv_to_json.py</code>.</li>
+  <li>Run <code>sync_csv_to_json.py</code> to rebuild <code>photo_counts.json</code>, then <code>generate_eras.py</code> to refresh the era pages, then commit and push.</li>
+</ol>
+<div class="callout warn">
+  <p><strong>One trap in step 5.</strong> <code>rally_2024_metadata.csv</code> still holds early placeholder rows while <code>rally_2024.json</code> has the real captions. Running <code>sync_csv_to_json.py</code> can overwrite the real 2024 captions, so check <code>git diff content/data/rally_2024.json</code> and revert it before committing, unless the CSV has been reconciled first.</p>
+</div>
+
+<h3>The files in the repo root</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>File</th><th>What it holds</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td><code>rally_&lt;year&gt;_ids_alts.csv</code></td><td>Headerless pairs: Drive file ID, filename</td><td>Your "assigned string". The 2024 file has 321 rows: 310 plain names and 11 with an <code>_N</code> collision suffix.</td></tr>
+    <tr><td><code>rally_&lt;year&gt;_metadata.csv</code></td><td>The caption template: Filename, Caption, People, Boat, Location, Category, Unknown, Memory_Story</td><td>Exists for 2002, 2003, 2015, 2023 and 2024. Made by <code>generate_metadata_csv.py</code> or created blank, for volunteers to fill in.</td></tr>
+    <tr><td><code>sync_csv_to_json.py</code></td><td>Merges the caption CSV into <code>content/data/rally_&lt;year&gt;.json</code> by matching <code>alt</code>, then rewrites <code>photo_counts.json</code></td><td>Only updates entries; it never removes any. Each new year has to be registered in the script.</td></tr>
+    <tr><td><code>update_rally_metadata.py &lt;year&gt;</code></td><td>Rebuilds the whole JSON from <code>content/data/Rally_&lt;year&gt;_Metadata.xlsx - PHOTO_CAPTIONS.csv</code></td><td>The alternative route, from a spreadsheet export.</td></tr>
+    <tr><td><code>photo_tracker_template.csv</code></td><td>Per rally: Draft 1 Photos, Status_Jan26</td><td>On 11 December it still showed 2015 as 0 and Pending although the rally 40 gallery is live, and 46 and 47 as "unverified".</td></tr>
+    <tr><td><code>content/data/photo_counts.json</code></td><td>Photo count per year</td><td>Currently 2002: 14, 2003: 70, 2015: 888, 2023: 400, 2024: 321.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Filename conventions on the site</h3>
+<ul>
+  <li><strong>2015 (rally 40, live):</strong> <code>2015-07-14_15-07-08.jpg</code>, four-digit year, with 18 photos still under their <code>Rally 40 #####.jpg</code> names.</li>
+  <li><strong>2024 (rally 47):</strong> <code>24-07-06_11-38-55.jpg</code>, two-digit year, <code>_N</code> for same-second shots.</li>
+  <li><strong>2023 (rally 46):</strong> raw phone and UUID names such as <code>20230708_160733.jpg</code>.</li>
+  <li><strong>2002 and 2003 (rallies 27, 28):</strong> the original descriptive or <code>DSCN####</code> names.</li>
+</ul>
+<p>Because the filename is only a join key within one year, mixing conventions across years does no harm; consistency is cosmetic. It is worth choosing one convention for rallies still to come.</p>
+
+<!-- ================= 9. RUNBOOK ================= -->
+<h2 id="runbook">9. Runbook: watermarking in bulk</h2>
+
+<h3>9.1 Before you start</h3>
+<ol>
+  <li><strong>Finish the cull</strong> of the rally you are processing, so its originals folder holds only photos you are keeping, and move rejects to <code>rally50_culled/&lt;rally&gt;/</code>. (Or process everything and cull the watermarked copies afterwards, as you did for rally 40; then reconcile the originals, 9.5.)</li>
+  <li><strong>Do a dry run first (9.2).</strong> The log shows which photos carry a rotation flag or GPS coordinates, so you know before anything is written what the set contains: photos that will be straightened, and photos with coordinates that will be removed from the copies.</li>
+  <li><strong>Decide the filename year format</strong> (section 10, item 3). Names must be final before upload.</li>
+  <li><strong>Keep the folder on disk.</strong> In Finder, right-click the folder and choose "Always keep on this device". Check free space: it was 38 GB on 11 December; a full-size set needs roughly twice the originals' size again.</li>
+</ol>
+
+<h3>9.2 The standard run for any rally folder</h3>
+<p>Run these in Terminal. The logs go to a folder inside <code>plaque_renamer</code>, not <code>/tmp</code>, because temporary folders get cleared. Location data is removed from the copies automatically because the photos are going on a public site; add <code>--keep-location</code> only if you deliberately want coordinates kept in the published copies.</p>
+<pre><code>BASE="$HOME/Library/CloudStorage/OneDrive-Personal/work/RALLY50"
+mkdir -p ~/plaque_renamer/logs
+cd ~/plaque_renamer
+
+# 1. Preview. Writes nothing. Check the names, the "no EXIF date" list, and the GPS and rotation flags.
+python3 rename_and_watermark.py "$BASE/rally 29" --max-edge 2000 --quality 85 --dry-run &gt; logs/rally29_dryrun.log 2&gt;&amp;1
+
+# 2. Real run at web size (longest side 2000 px, JPEG quality 85). Location data is removed from the copies.
+#    Writes into "rally 29/watermarked/". Leave --max-edge and --quality off to keep full size at quality 95.
+python3 rename_and_watermark.py "$BASE/rally 29" --max-edge 2000 --quality 85 &gt; logs/rally29_run.log 2&gt;&amp;1</code></pre>
+<p>To watch progress from a second Terminal tab, run <code>tail -f ~/plaque_renamer/logs/rally29_run.log</code>. Do not pipe the script itself through <code>head</code> or <code>tail</code>; output is buffered and you will see nothing until it ends.</p>
+<p>Several rallies in a row:</p>
+<pre><code>for r in "rally 29" "rally 30" "rally 31"; do
+  python3 rename_and_watermark.py "$BASE/$r" --max-edge 2000 --quality 85 &gt; "logs/${r// /_}_run.log" 2&gt;&amp;1
+done</code></pre>
+
+<h3>9.3 Check the result</h3>
+<pre><code>ls "$BASE/rally 29" | grep -v -E '^(watermarked|\.DS_Store)$' | wc -l   # originals
+ls "$BASE/rally 29/watermarked" | wc -l                                  # should match
+grep -c '\[no EXIF date' logs/rally29_run.log                            # photos that kept their original name
+grep -c '\[rotation flag' logs/rally29_run.log                           # photos that were straightened
+grep -c '\[has GPS location' logs/rally29_run.log                        # photos that carried coordinates</code></pre>
+<ul>
+  <li>Open 5 to 10 watermarked photos, including a portrait one, and confirm the mark is bottom-right and legible.</li>
+  <li>The last lines of the log say how many photos were resized, how many were straightened, and how many carried GPS coordinates (and whether they were removed).</li>
+  <li>Read the "no EXIF date" list at the end of the log. A photo the script could not read at all lands on this list too, so keep the folder on disk and check any dated-looking camera files that appear here. Those photos keep their original names and will not sort chronologically (they sort as one block after the dated ones).</li>
+  <li>Rerunning a folder overwrites same-named files but never deletes old ones. If you changed the cull since the last run, rename or clear <code>watermarked/</code> first.</li>
+</ul>
+
+<h3>9.4 After the run</h3>
+<ol>
+  <li>Upload the contents of <code>watermarked/</code> to the rally's Drive folder, then follow the repo's steps (section 8): Apps Script to JSON, blank caption CSV, sync, eras, push.</li>
+  <li>Update <code>photo_tracker_template.csv</code> and the "Uploaded/Live" column in <code>rally50_extraction.xlsx</code>.</li>
+  <li>Copy <code>rally50_culled/</code> to the hard drive, then clear the copies from OneDrive.</li>
+</ol>
+
+<h3>9.5 Rally 40: optional follow-ups</h3>
+<ul>
+  <li><strong>Reconcile the originals.</strong> 810 originals have no live copy. Move them to <code>rally50_culled/rally40/</code>, copy that folder to the hard drive, then clear it from OneDrive. To work out which original is which live photo, use the live names plus each original's EXIF capture time, or the saved July script. Do not simply re-run the updated script on the folder: its date fix would rename two photos and could shift the <code>_N</code> suffix on any same-second neighbour, so the names would no longer match what is live.</li>
+  <li><strong>Replace the 11 photos with location data.</strong> Clean copies were made on 11 December from the originals with the updated script, named exactly like the live files, and are kept on the owner's computer. Replace each file in Drive in place: right-click it, choose "Manage versions", then "Upload new version". That keeps the file ID, so the JSON needs no edit (do not delete and re-upload: the file would get a new ID). Afterwards, in the same window, delete the old version so the coordinates are not retained. Once all 11 are done the local copies can be deleted.</li>
+  <li><strong>Web-size rebuild (optional).</strong> The live files are about 2 MB each. A rebuild from the originals at 2000 px and quality 85 would be about 450 KB each, but replacing files on Drive may change their IDs.</li>
+</ul>
+
+<div class="callout">
+  <p><strong>Handing this to Claude later.</strong> Open a session in the project, point Claude at this file, and say which rally and which step. For example:</p>
+  <p><em>"Read ~/plaque_renamer/LDRreport.html. I have finished culling rally 46 and the originals folder holds only the keepers. Do a dry run of rename_and_watermark.py at web size, show me the flags, then process it and tell me what to upload."</em></p>
+</div>
+
+<!-- ================= 10. OPEN ITEMS ================= -->
+<h2 id="open">10. Open items, risks and parked work</h2>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>#</th><th>Item</th><th>Why it matters</th><th>Suggested action</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><strong>Location data in 11 live rally 40 photos</strong></td><td>9 iPhone 5s and 2 HTC One M8 photos carried GPS coordinates when scanned on 11 December, readable by anyone who downloaded them from Drive (section 7).</td><td>Replace them with the prepared clean copies via "Manage versions" and delete the old versions (runbook 9.5), if not already done. Future runs remove location automatically.</td></tr>
+    <tr><td>2</td><td><strong>Rally 40 originals not reconciled</strong></td><td>810 originals have no live copy and are still in OneDrive. <code>rally50_culled/rally40/</code> holds only the 17 July duplicates.</td><td>Reconcile and copy to the hard drive (runbook 9.5).</td></tr>
+    <tr><td>3</td><td><strong>Filename year format</strong></td><td>Rally 40 uses <code>2015-07-14_...</code>, rally 47 uses <code>24-07-06_...</code>. Harmless within a year, but untidy across years.</td><td>Pick one for rallies still to come. Switching the script is a one-line change.</td></tr>
+    <tr><td>4</td><td><strong>Unreadable files reported as "no date"</strong></td><td>The script treats any read error as "no EXIF date", so a dated photo that fails to load is silently renamed as if undated. It happened to one rally 40 photo in July.</td><td>Make the script report unreadable files separately and retry them. Needs your OK. Until then, keep folders on disk and read the "no EXIF date" list.</td></tr>
+    <tr><td>5</td><td><strong>Other script gaps</strong></td><td>Old copies in <code>watermarked/</code> are never removed; no "only these files" option; no HEIC; colour profiles are not copied.</td><td>Rename the old <code>watermarked/</code> folder before a rerun. Ask for a file-list option if useful.</td></tr>
+    <tr><td>6</td><td><strong>Rally 40 stragglers</strong></td><td>One photo with a real date (taken 15 July 2015 at 10:53:59) is live under its old <code>Rally 40 #####.jpg</code> name and so sorts out of order; 17 others are live under old names because they have no EXIF.</td><td>Optional. Renaming a live file changes its name in Drive and the JSON.</td></tr>
+    <tr><td>7</td><td><strong>No captions yet</strong> for 2002, 2003 or 2015</td><td>The galleries are live but uncaptioned. Contributors can quote the timestamp filename in a spreadsheet.</td><td>Use <code>rally_&lt;year&gt;_metadata.csv</code> and the sync step (section 8).</td></tr>
+    <tr><td>8</td><td><strong>Permissions</strong></td><td>Photos should only go live once permission to publish them has been confirmed and recorded. The tracker has a Permissions column for this.</td><td>Check the column before each rally's photos are uploaded.</td></tr>
+    <tr><td>9</td><td><strong>Trackers not updated</strong></td><td><code>photo_tracker_template.csv</code> still shows 2015 as 0 and Pending, and the "Uploaded/Live" column in <code>rally50_extraction.xlsx</code> is blank for 2002, 2003 and 2015.</td><td>Update both.</td></tr>
+    <tr><td>10</td><td><strong>Rallies 46 and 47</strong></td><td>They are live, and culling them means removing photos from Drive, both CSVs and the JSON (the sync script cannot remove entries). I cannot tell whether they are watermarked; replacing a file in Drive may change its ID. Watch the 2024 caption trap in section 8.</td><td>Ask Claude for a small removal script when you are ready.</td></tr>
+    <tr><td>11</td><td><strong>Culled folder still on OneDrive</strong></td><td>29 files (3 + 9 + 17) are taking cloud space until moved.</td><td>Copy to the hard drive, then delete from OneDrive.</td></tr>
+    <tr><td>12</td><td><strong>Theme tags and contact sheets</strong></td><td>Parked. The tagging idea (boat, person, prizegiving, competition, group) was tried on five photos only; a sample contact sheet showed how an hour-by-hour pass could work.</td><td>Revisit only if wanted; the <code>Category</code> column is the natural home for tags.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= 11. LESSONS ================= -->
+<h2 id="lessons">11. Lessons learned</h2>
+<ul>
+  <li><strong>OneDrive "looks local but isn't".</strong> Listing a folder shows real sizes for online-only files. Opening one downloads it (13 to 25 seconds each). Check <code>st_blocks &gt; 0</code> (via <code>os.stat</code>) to find files that are really on disk, and prefer those for sampling.</li>
+  <li><strong>A nearly full disk breaks cloud sync.</strong> At 99% full, OneDrive thrashed and reads failed. Free space fixed it.</li>
+  <li><strong>Give every batch job a per-file time limit,</strong> so one stuck file cannot hang the run. Retry only the failures.</li>
+  <li><strong>Do not pipe long jobs through <code>head</code> or <code>tail</code>.</strong> Output is buffered. Redirect to a log file instead.</li>
+  <li><strong>Temporary folders are cleared</strong> after a few days and on restart. Keep scripts and logs in a project folder.</li>
+  <li><strong>Check which EXIF field you are really reading.</strong> The library's top-level call does not include <code>DateTimeOriginal</code>. Fixed in the script on 19 October.</li>
+  <li><strong>A silent catch-all hides failures.</strong> The script reported an unreadable photo as "no date". One dated Canon photo was mislabelled that way in July and only the 19 October re-check showed it.</li>
+  <li><strong>Read what the metadata holds before you publish.</strong> Nobody had looked at GPS data until a sample showed it, and by then 11 photos with positions were live. Dry runs now flag it, and the script removes location from its copies by default.</li>
+  <li><strong>Test every value, not just the one that is broken.</strong> The rotation fix was tested on all eight EXIF rotation values; the old script was wrong for six of the seven that matter.</li>
+  <li><strong>Prove a change with generated cases and with real files.</strong> Generated photos exposed the date bug and the rotation bug quickly; byte-for-byte comparison on real photos proved nothing else changed.</li>
+  <li><strong>Perceptual hashing needs time to be known first.</strong> It only works when you already know two shots were taken seconds apart. Timestamps first, picture second.</li>
+  <li><strong>Sharpness scores measure texture, not focus.</strong> Calm water, sky and plain walls look "blurry". Dark, atmospheric photos look "bad". Treat any automatic flag as a question for a human.</li>
+  <li><strong>Similar names do not mean duplicates.</strong> Two "cheese and wine" files in rally 27 were different photos. Confirm with checksums or by looking.</li>
+</ul>
+
+<!-- ================= APPENDIX ================= -->
+<h2 id="appendix">Appendix</h2>
+
+<h3>A. Decision log: the options you chose</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Question</th><th>Your choice</th></tr></thead>
+  <tbody>
+    <tr><td>Name for photos with no usable date</td><td>"Keep original filename as-is"</td></tr>
+    <tr><td>Run rally 28 for real</td><td>"Yes, apply now"</td></tr>
+    <tr><td>Where failed (redundant) photos go</td><td><code>RALLY50/rally50_culled</code>, on OneDrive, which you copy to a physical hard drive</td></tr>
+    <tr><td>How to pick the survivor in a duplicate cluster</td><td>"Claude reviews each cluster visually"</td></tr>
+    <tr><td>Dark or blurry singles in rally 28</td><td>"No, only fail true duplicates"</td></tr>
+    <tr><td>Pace of the rally 28 review</td><td>"Keep going one-by-one"</td></tr>
+    <tr><td>Rally 27 poster folder</td><td>"Skip it entirely"</td></tr>
+    <tr><td>Exact copies across the two rally 27 folders</td><td>"Cull the poster-folder copy"</td></tr>
+    <tr><td>Slow rally 40 scan</td><td>"Kill it, use the sample I already have"</td></tr>
+    <tr><td>Rally 40 order of work</td><td>Duplicate removal first, then rename and watermark; fallback-named files are acceptable</td></tr>
+    <tr><td>Rally 40 pre-cull</td><td>Parked. You culled the watermarked copies by hand, from 1,698 to 888</td></tr>
+    <tr><td>Script additions (11 December)</td><td>"Yes" to the rotation fix and to an option to strip location data; later the same day, location removal was made the default and clean copies of the 11 photos were prepared</td></tr>
+    <tr><td>Location data in this report</td><td>Mention it as a potential addition, with the breakdown by camera</td></tr>
+    <tr><td>Plaques and site theme</td><td>Plaques need no watermark; the site theme is finalised</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>B. Rally 28 duplicate clusters</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>#</th><th>Kept</th><th>Culled</th><th>Why they are the same moment</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>DSCN1424</td><td>DSCN1425</td><td>Same shot; 1425 is rotated 90 degrees.</td></tr>
+    <tr><td>2</td><td>DSCN1458</td><td>DSCN1459</td><td>Same singing duo; 1459 is rotated 90 degrees.</td></tr>
+    <tr><td>3</td><td>DSCN1467</td><td>DSCN1466</td><td>Same bar crowd scene seconds apart; 1467 better composed.</td></tr>
+    <tr><td>4</td><td>DSCN1485</td><td>DSCN1476, DSCN1480</td><td>Same singer performance shot three times; 1485 has eyes open and the best framing.</td></tr>
+    <tr><td>5</td><td>DSCN1483</td><td>DSCN1484</td><td>Same "Private Staff Only" door scene; 1483 has clearer expressions.</td></tr>
+    <tr><td>6</td><td>DSCN1487</td><td>DSCN1486</td><td>Same marina scene; 1487 is slightly wider.</td></tr>
+    <tr><td>7</td><td>DSCN1489</td><td>DSCN1488, DSCN1490</td><td>Same four friends on a boat roof; 1489 is the best group shot with everyone looking at the camera.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>C. Timeline</h3>
+<ul>
+  <li><strong>13 to 14 July 2026:</strong> plaque scripts written and run (37 plaque photos); <code>rename_and_watermark.py</code> written; burst detection tried on rally 28 and abandoned.</li>
+  <li><strong>Mid July:</strong> rally 28 renamed, watermarked, reviewed and culled; rally 27 processed.</li>
+  <li><strong>20 to 22 July:</strong> rally 40 investigated; OneDrive and disk problems found and resolved; duplicates culled; 1,698 photos watermarked.</li>
+  <li><strong>2 October:</strong> status review; site architecture and the tracker spreadsheet examined; web size tests run.</li>
+  <li><strong>3 October:</strong> technical-quality measurement on rally 40.</li>
+  <li><strong>7 to 8 October:</strong> pre-cull parked; your CSV templates found in the website repo.</li>
+  <li><strong>19 October:</strong> first version of this report; script updated with the resize and quality options and the capture-date fix (tested on copies only).</li>
+  <li><strong>19 October to 18 November (done by you):</strong> galleries for rallies 27 and 28 added to the site; the rally 40 flag presentation gallery; and on 18 November the rally 40 gallery with 888 photos.</li>
+  <li><strong>11 December:</strong> folders and repo re-checked; rotation fix and location removal added to the script and tested on copies; location removal then made the default (<code>--keep-location</code> keeps it); clean copies of the 11 live photos with coordinates prepared; this report refreshed.</li>
+</ul>
+
+<h3>D. Glossary</h3>
+<dl>
+  <dt><strong>EXIF</strong></dt><dd>Information a camera embeds in each photo: camera model, date and time, orientation. Social media and screenshots usually strip it.</dd>
+  <dt><strong>DateTime and DateTimeOriginal</strong></dt><dd>Two EXIF dates. <code>DateTimeOriginal</code> is when the shutter fired; <code>DateTime</code> can change when a photo is edited. Cameras usually write the same value to both.</dd>
+  <dt><strong>Perceptual hash (phash)</strong></dt><dd>A short fingerprint of how a picture looks. Two photos with a small difference between fingerprints (Hamming distance, 0 to 64) look alike.</dd>
+  <dt><strong>Burst</strong></dt><dd>Several photos fired in quick succession of the same moment.</dd>
+  <dt><strong>Contact sheet</strong></dt><dd>One image showing many small photos in a grid, each labelled with its filename, for scanning quickly.</dd>
+  <dt><strong>Online-only file</strong></dt><dd>A OneDrive file that appears in Finder but is stored in the cloud until opened.</dd>
+  <dt><strong>Drive ID and <code>alt</code></strong></dt><dd>The Drive ID is Google Drive's identifier for a file. <code>alt</code> is the JSON field holding the filename; the site shows it under each photo and the sync script matches on it.</dd>
+</dl>
+
+<footer>
+  Written from the working session; refreshed on 11 December 2026 and checked against the folders and the website repo on that date. Numbers marked "about" are estimates from samples.
+</footer>
+
+</div>
+<script>
+  // Open the collapsible sections when printing so nothing is hidden on paper.
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details').forEach(function (d) { d.open = true; });
+  });
+</script>
+</body>
+</html>
